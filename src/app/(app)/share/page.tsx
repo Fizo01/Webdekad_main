@@ -32,8 +32,8 @@ export default function SharePage() {
   const x = useMotionValue(0);
   const y = useMotionValue(0);
 
-  const rotateX = useTransform(y, [-200, 200], [30, -30]);
-  const rotateY = useTransform(x, [-200, 200], [-30, 30]);
+  const rotateX = useTransform(y, [-300, 300], [50, -50]);
+  const rotateY = useTransform(x, [-300, 300], [-50, 50]);
 
   const handleShare = (method: 'NFC' | 'Bluetooth' | 'Send') => {
     if (method === 'Send') {
