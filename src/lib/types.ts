@@ -43,6 +43,14 @@ export interface Badge {
   earned: boolean;
 }
 
+export interface Story {
+  id: string;
+  author: PostAuthor;
+  imageUrl: string;
+  imageHint: string;
+  timestamp: string;
+}
+
 export interface Post {
   id: string;
   author: PostAuthor;

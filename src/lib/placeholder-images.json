@@ -65,6 +65,42 @@
       "description": "Image for the third post",
       "imageUrl": "https://images.unsplash.com/photo-1573496799652-408c2ac9fe98?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxidXNpbmVzcyUyMGNvbmZlcmVuY2V8ZW58MHx8fHwxNzY2ODI4OTExfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "business conference"
+    },
+    {
+      "id": "story_1",
+      "description": "Story image 1",
+      "imageUrl": "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx3b3JraW5nJTIwY29tcHV0ZXJ8ZW58MHx8fHwxNzY5MDk4MDcyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "working computer"
+    },
+    {
+      "id": "story_2",
+      "description": "Story image 2",
+      "imageUrl": "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxjb2RpbmclMjBzY3JlZW58ZW58MHx8fHwxNzY5MDk4MDk2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "coding screen"
+    },
+    {
+      "id": "story_3",
+      "description": "Story image 3",
+      "imageUrl": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxkYXRhJTIwY2hhcnR8ZW58MHx8fHwxNzY5MDk4MTIxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "data chart"
+    },
+    {
+      "id": "story_4",
+      "description": "Story image 4",
+      "imageUrl": "https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHx3b3JrJTIwZGVza3xlbnwwfHx8fDE3NjkwOTgxNDd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "work desk"
+    },
+    {
+      "id": "story_5",
+      "description": "Story image 5",
+      "imageUrl": "https://images.unsplash.com/photo-1516321497487-e288fb19713f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjb2xsYWJvcmF0aW9ufGVufDB8fHx8MTc2OTA5ODE3Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "team collaboration"
+    },
+    {
+      "id": "story_6",
+      "description": "Story image 6",
+      "imageUrl": "https://images.unsplash.com/photo-1519389950473-47ba0277781c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwcm9qZWN0JTIwbWVldGluZ3xlbnwwfHx8fDE3NjkwOTgxOTd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "project meeting"
     }
   ]
 }

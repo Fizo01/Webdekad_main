@@ -3,14 +3,40 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { posts as initialPosts } from "@/lib/data";
-import type { Post } from "@/lib/types";
+import { posts as initialPosts, stories } from "@/lib/data";
+import type { Post, Story } from "@/lib/types";
 import { Card, CardContent, CardHeader, CardFooter } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Heart, MessageCircle, Send, Bookmark, MoreHorizontal } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
+
+function StoryReel() {
+  return (
+    <div className="bg-card py-3 sm:rounded-t-lg">
+      <ScrollArea className="w-full whitespace-nowrap">
+        <div className="flex gap-4 px-4">
+          {stories.map((story) => (
+            <figure key={story.id} className="shrink-0">
+              <div className="flex flex-col items-center gap-1">
+                <Avatar className="h-16 w-16 border-2 border-pink-500 p-0.5">
+                  <AvatarImage src={story.author.avatarUrl} data-ai-hint={story.author.avatarHint} alt={story.author.name} />
+                  <AvatarFallback>{story.author.name.charAt(0)}</AvatarFallback>
+                </Avatar>
+                <figcaption className="text-xs text-muted-foreground w-16 truncate text-center">
+                  {story.author.name}
+                </figcaption>
+              </div>
+            </figure>
+          ))}
+        </div>
+        <ScrollBar orientation="horizontal" className="hidden" />
+      </ScrollArea>
+    </div>
+  )
+}
 
 function PostCard({ post: initialPost }: { post: Post }) {
   const [post, setPost] = useState(initialPost);
@@ -111,6 +137,7 @@ export default function FeedPage() {
                 </div>
             </header>
             <div className="flex-1 overflow-y-auto space-y-4 bg-muted/40">
+                <StoryReel />
                 {initialPosts.map(post => (
                     <PostCard key={post.id} post={post} />
                 ))}

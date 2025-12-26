@@ -1,4 +1,4 @@
-import type { Profile, Connection, Badge, Post } from '@/lib/types';
+import type { Profile, Connection, Badge, Post, Story } from '@/lib/types';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Award, Zap, Users, Coffee, Handshake, CalendarDays } from 'lucide-react';
 
@@ -154,4 +154,13 @@ export const posts: Post[] = [
         ],
         timestamp: '2024-07-19T18:45:00Z'
     }
+];
+
+export const stories: Story[] = [
+  { id: 'story1', author: connections[2], imageUrl: getImageUrl('story_1'), imageHint: getImageHint('story_1'), timestamp: '2024-07-21T09:00:00Z' },
+  { id: 'story2', author: connections[3], imageUrl: getImageUrl('story_2'), imageHint: getImageHint('story_2'), timestamp: '2024-07-21T08:30:00Z' },
+  { id: 'story3', author: connections[5], imageUrl: getImageUrl('story_3'), imageHint: getImageHint('story_3'), timestamp: '2024-07-21T08:00:00Z' },
+  { id: 'story4', author: connections[0], imageUrl: getImageUrl('story_4'), imageHint: getImageHint('story_4'), timestamp: '2024-07-20T22:00:00Z' },
+  { id: 'story5', author: connections[1], imageUrl: getImageUrl('story_5'), imageHint: getImageHint('story_5'), timestamp: '2024-07-20T21:00:00Z' },
+  { id: 'story6', author: connections[4], imageUrl: getImageUrl('story_6'), imageHint: getImageHint('story_6'), timestamp: '2024-07-20T20:00:00Z' },
 ];
