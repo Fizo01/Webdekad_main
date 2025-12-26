@@ -84,9 +84,9 @@ export default function SharePage() {
             <div className="flex flex-col items-center text-center w-full">
               <Avatar className="h-24 w-24 mb-4 border-2 border-primary">
                 <AvatarImage src={userProfile.avatarUrl} alt={userProfile.name} data-ai-hint={userProfile.avatarHint}/>
-                <AvatarFallback>{userProfile.name.charAt(0)}</AvatarFallback>
+                <AvatarFallback>K</AvatarFallback>
               </Avatar>
-              <h2 className="text-2xl font-bold">{userProfile.name}</h2>
+              <h2 className="text-2xl font-bold">Kad</h2>
               <p className="text-md text-muted-foreground">{userProfile.professional.title}</p>
               <p className="text-sm text-muted-foreground">{userProfile.professional.company}</p>
 
@@ -128,20 +128,22 @@ export default function SharePage() {
         </motion.div>
       </div>
 
-      <div className="space-y-4 mt-8">
-         <Button size="lg" className="w-full" onClick={() => handleShare('Send')}>
-            <Send className="mr-2 h-5 w-5" />
-            Send Card
-         </Button>
-         <div className="grid grid-cols-2 gap-4">
-            <Button size="lg" variant="outline" onClick={() => handleShare('NFC')}>
-                <Nfc className="mr-2 h-5 w-5" />
-                NFC
+      <div className="mt-8 p-4 bg-card/50 backdrop-blur-sm border rounded-2xl">
+         <div className="space-y-4">
+            <Button size="lg" className="w-full" onClick={() => handleShare('Send')}>
+                <Send className="mr-2 h-5 w-5" />
+                Send Card
             </Button>
-            <Button size="lg" variant="outline" onClick={() => handleShare('Bluetooth')}>
-                <Bluetooth className="mr-2 h-5 w-5" />
-                Bluetooth
-            </Button>
+            <div className="grid grid-cols-2 gap-4">
+                <Button size="lg" variant="outline" onClick={() => handleShare('NFC')}>
+                    <Nfc className="mr-2 h-5 w-5" />
+                    NFC
+                </Button>
+                <Button size="lg" variant="outline" onClick={() => handleShare('Bluetooth')}>
+                    <Bluetooth className="mr-2 h-5 w-5" />
+                    Bluetooth
+                </Button>
+            </div>
          </div>
       </div>
     </div>
