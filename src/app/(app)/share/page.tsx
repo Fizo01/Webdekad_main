@@ -57,8 +57,27 @@ export default function SharePage() {
     }, 2000);
   };
 
+  const pageVariants = {
+    initial: { opacity: 0, y: '100vh' },
+    in: { opacity: 1, y: 0 },
+    out: { opacity: 0, y: '100vh' },
+  };
+
+  const pageTransition = {
+    type: "tween",
+    ease: "anticipate",
+    duration: 0.8,
+  };
+
+
   return (
-    <div className="h-full flex flex-col p-4 md:p-6 overflow-hidden">
+    <motion.div 
+        initial="initial"
+        animate="in"
+        exit="out"
+        variants={pageVariants}
+        transition={pageTransition}
+        className="h-full flex flex-col p-4 md:p-6 overflow-hidden">
       <header className="text-center mb-6">
         <h1 className="text-2xl font-bold">Exchange Card</h1>
         <p className="text-muted-foreground">Tap or drag the card to interact. Click to flip.</p>
@@ -146,6 +165,6 @@ export default function SharePage() {
             </div>
          </div>
       </div>
-    </div>
+    </motion.div>
   );
 }
