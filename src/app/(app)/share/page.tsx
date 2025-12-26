@@ -6,7 +6,7 @@ import { userProfile } from "@/lib/data";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { QrCode, Nfc, Bluetooth, Send } from "lucide-react";
+import { QrCode, Nfc, Bluetooth, Send, ArrowUpCircle, ChevronDown } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { motion, useMotionValue, useTransform, AnimatePresence } from "framer-motion";
 
@@ -28,6 +28,7 @@ export default function SharePage() {
   const { toast } = useToast();
   const qrCodeImage = PlaceHolderImages.find(img => img.id === 'qr_code');
   const [isFlipped, setIsFlipped] = useState(false);
+  const [view, setView] = useState<'card' | 'send'>('card');
 
   const x = useMotionValue(0);
   const y = useMotionValue(0);
@@ -59,8 +60,11 @@ export default function SharePage() {
 
   const handleDragEnd = (event: MouseEvent | TouchEvent | PointerEvent, info: { offset: { x: number; y: number } }) => {
     const swipeThreshold = 50;
-    if (Math.abs(info.offset.x) > swipeThreshold && Math.abs(info.offset.y) < swipeThreshold) {
+    if (Math.abs(info.offset.x) > swipeThreshold && Math.abs(info.offset.y) < swipeThreshold * 2) {
       setIsFlipped(!isFlipped);
+    }
+    if (info.offset.y < -swipeThreshold && Math.abs(info.offset.x) < swipeThreshold * 2) {
+      setView('send');
     }
   };
 
@@ -85,92 +89,119 @@ export default function SharePage() {
         variants={pageVariants}
         transition={pageTransition}
         className="h-full flex flex-col p-4 md:p-6 overflow-hidden">
+        
       <header className="text-center mb-6">
         <h1 className="text-2xl font-bold">Exchange Card</h1>
-        <p className="text-muted-foreground">Swipe left or right to flip the card.</p>
+        <p className="text-muted-foreground">
+          {view === 'card' ? 'Swipe left/right to flip, or up to send.' : 'Choose a sharing method.'}
+        </p>
       </header>
       
-      <div className="flex-1 flex items-center justify-center" style={{ perspective: 2000 }}>
-        <motion.div
-          style={{ x, y, rotateX, rotateY, z: 100, transformStyle: "preserve-3d" }}
-          drag
-          dragElastic={0.18}
-          dragConstraints={{ top: 0, left: 0, right: 0, bottom: 0 }}
-          whileTap={{ cursor: "grabbing" }}
-          className="w-[300px] h-[500px] cursor-grab relative"
-          onDragEnd={handleDragEnd}
-        >
-          {/* Card Front */}
-          <motion.div
-            className="absolute w-full h-full rounded-2xl bg-card shadow-2xl flex flex-col items-center p-8"
-            style={{ backfaceVisibility: "hidden" }}
-            animate={{ rotateY: isFlipped ? 180 : 0 }}
-            transition={{ duration: 0.6 }}
-          >
-            <div className="flex flex-col items-center text-center w-full">
-              <Avatar className="h-24 w-24 mb-4 border-2 border-primary">
-                <AvatarImage src={userProfile.avatarUrl} alt={userProfile.name} data-ai-hint={userProfile.avatarHint}/>
-                <AvatarFallback>K</AvatarFallback>
-              </Avatar>
-              <h2 className="text-2xl font-bold">Kad</h2>
-              <p className="text-md text-muted-foreground">{userProfile.professional.title}</p>
-              <p className="text-sm text-muted-foreground">{userProfile.professional.company}</p>
+      <div className="flex-1 flex flex-col items-center justify-center">
+        <AnimatePresence initial={false}>
+          {view === 'card' ? (
+            <motion.div
+              key="card-view"
+              exit={{ y: -600, opacity: 0, scale: 0.8 }}
+              transition={{ duration: 0.4, ease: 'easeIn' }}
+              className="w-full h-full flex items-center justify-center"
+              style={{ perspective: 2000 }}
+            >
+              <motion.div
+                style={{ x, y, rotateX, rotateY, z: 100, transformStyle: "preserve-3d" }}
+                drag
+                dragElastic={0.18}
+                dragConstraints={{ top: 0, left: 0, right: 0, bottom: 0 }}
+                whileTap={{ cursor: "grabbing" }}
+                className="w-[300px] h-[500px] cursor-grab relative"
+                onDragEnd={handleDragEnd}
+              >
+                {/* Card Front */}
+                <motion.div
+                  className="absolute w-full h-full rounded-2xl bg-card shadow-2xl flex flex-col items-center p-8"
+                  style={{ backfaceVisibility: "hidden" }}
+                  animate={{ rotateY: isFlipped ? 180 : 0 }}
+                  transition={{ duration: 0.6 }}
+                >
+                  <div className="flex flex-col items-center text-center w-full">
+                    <Avatar className="h-24 w-24 mb-4 border-2 border-primary">
+                      <AvatarImage src={userProfile.avatarUrl} alt={userProfile.name} data-ai-hint={userProfile.avatarHint}/>
+                      <AvatarFallback>K</AvatarFallback>
+                    </Avatar>
+                    <h2 className="text-2xl font-bold">Kad</h2>
+                    <p className="text-md text-muted-foreground">{userProfile.professional.title}</p>
+                    <p className="text-sm text-muted-foreground">{userProfile.professional.company}</p>
 
-              <div className="flex gap-4 my-6">
-                {userProfile.professional.socialLinks.map(link => (
-                    <SocialIcon key={link.platform} platform={link.platform} url={link.url} />
-                ))}
-              </div>
+                    <div className="flex gap-4 my-6">
+                      {userProfile.professional.socialLinks.map(link => (
+                          <SocialIcon key={link.platform} platform={link.platform} url={link.url} />
+                      ))}
+                    </div>
 
-              <div className="flex flex-col items-center">
-                 <p className="text-xs text-muted-foreground">Swipe to flip for QR Code</p>
-              </div>
-            </div>
-          </motion.div>
+                    <div className="flex flex-col items-center mt-auto">
+                      <ArrowUpCircle className="h-6 w-6 text-muted-foreground animate-bounce" />
+                      <p className="text-xs text-muted-foreground mt-1">Swipe up to send</p>
+                    </div>
+                  </div>
+                </motion.div>
 
-          {/* Card Back */}
-          <motion.div
-            className="absolute w-full h-full rounded-2xl bg-card shadow-2xl flex flex-col items-center justify-center p-8"
-            style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)" }}
-            animate={{ rotateY: isFlipped ? 0 : -180 }}
-            transition={{ duration: 0.6 }}
-          >
-             {qrCodeImage && (
-              <div className="flex flex-col items-center justify-center gap-4">
-                <div className="rounded-lg overflow-hidden border-4 p-2 bg-white border-primary">
-                  <Image
-                    src={qrCodeImage.imageUrl}
-                    alt="QR Code"
-                    width={180}
-                    height={180}
-                    data-ai-hint={qrCodeImage.imageHint}
-                  />
+                {/* Card Back */}
+                <motion.div
+                  className="absolute w-full h-full rounded-2xl bg-card shadow-2xl flex flex-col items-center justify-center p-8"
+                  style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)" }}
+                  animate={{ rotateY: isFlipped ? 0 : -180 }}
+                  transition={{ duration: 0.6 }}
+                >
+                  {qrCodeImage && (
+                    <div className="flex flex-col items-center justify-center gap-4">
+                      <div className="rounded-lg overflow-hidden border-4 p-2 bg-white border-primary">
+                        <Image
+                          src={qrCodeImage.imageUrl}
+                          alt="QR Code"
+                          width={180}
+                          height={180}
+                          data-ai-hint={qrCodeImage.imageHint}
+                        />
+                      </div>
+                      <p className="text-sm font-semibold mt-2">Scan to connect</p>
+                      <p className="text-xs text-muted-foreground text-center">Compatible with any smartphone camera.</p>
+                    </div>
+                  )}
+                </motion.div>
+              </motion.div>
+            </motion.div>
+          ) : (
+            <motion.div
+              key="send-view"
+              initial={{ y: '100%', opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              transition={{ duration: 0.4, ease: 'easeOut' }}
+              className="flex flex-col items-center justify-center w-full h-full"
+            >
+              <div className="w-full max-w-sm p-4 bg-card/50 backdrop-blur-sm border rounded-2xl">
+                <div className="space-y-4">
+                  <Button size="lg" className="w-full" onClick={() => handleShare('Send')}>
+                      <Send className="mr-2 h-5 w-5" />
+                      Send Card via App
+                  </Button>
+                  <div className="grid grid-cols-2 gap-4">
+                      <Button size="lg" variant="outline" onClick={() => handleShare('NFC')}>
+                          <Nfc className="mr-2 h-5 w-5" />
+                          NFC Tap
+                      </Button>
+                      <Button size="lg" variant="outline" onClick={() => handleShare('Bluetooth')}>
+                          <Bluetooth className="mr-2 h-5 w-5" />
+                          Bluetooth
+                      </Button>
+                  </div>
                 </div>
-                 <p className="text-sm font-semibold mt-2">Scan to connect</p>
-                 <p className="text-xs text-muted-foreground text-center">Compatible with any smartphone camera.</p>
               </div>
-            )}
-          </motion.div>
-        </motion.div>
-      </div>
-
-      <div className="mt-8 p-4 bg-card/50 backdrop-blur-sm border rounded-2xl">
-         <div className="space-y-4">
-            <Button size="lg" className="w-full" onClick={() => handleShare('Send')}>
-                <Send className="mr-2 h-5 w-5" />
-                Send Card
-            </Button>
-            <div className="grid grid-cols-2 gap-4">
-                <Button size="lg" variant="outline" onClick={() => handleShare('NFC')}>
-                    <Nfc className="mr-2 h-5 w-5" />
-                    NFC
-                </Button>
-                <Button size="lg" variant="outline" onClick={() => handleShare('Bluetooth')}>
-                    <Bluetooth className="mr-2 h-5 w-5" />
-                    Bluetooth
-                </Button>
-            </div>
-         </div>
+               <Button variant="ghost" size="sm" className="mt-4 text-muted-foreground" onClick={() => setView('card')}>
+                 <ChevronDown className="mr-2 h-4 w-4" /> Go Back
+               </Button>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </motion.div>
   );
