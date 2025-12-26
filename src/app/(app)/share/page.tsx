@@ -105,7 +105,7 @@ export default function SharePage() {
           {/* Card Back */}
           <motion.div
             className="absolute w-full h-full rounded-2xl bg-card shadow-2xl flex flex-col items-center justify-center p-8"
-            style={{ backfaceVisibility: "hidden", rotateY: 180 }}
+            style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)" }}
             animate={{ rotateY: isFlipped ? 0 : -180 }}
             transition={{ duration: 0.6 }}
           >
