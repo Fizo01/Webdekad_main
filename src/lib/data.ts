@@ -1,4 +1,4 @@
-import type { Profile, Connection, Badge } from '@/lib/types';
+import type { Profile, Connection, Badge, Post } from '@/lib/types';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Award, Zap, Users, Coffee, Handshake, CalendarDays } from 'lucide-react';
 
@@ -82,7 +82,7 @@ export const connections: Connection[] = [
   {
     id: '5',
     name: 'Samantha Lee',
-    title: 'Founder &amp; CEO',
+    title: 'Founder & CEO',
     company: 'Eco Innovations',
     avatarUrl: getImageUrl('conn_5'),
     avatarHint: getImageHint('conn_5'),
@@ -113,4 +113,45 @@ export const badges: Badge[] = [
   { id: '4', name: 'Coffee Champion', description: 'Met a connection for coffee.', icon: Coffee, earned: false },
   { id: '5', name: 'Event Pro', description: 'Connect with 5 people at an event.', icon: CalendarDays, earned: true },
   { id: '6', name: 'Super Connector', description: 'Connect with 50 people.', icon: Award, earned: false },
+];
+
+export const posts: Post[] = [
+    {
+        id: 'post1',
+        author: connections[0],
+        imageUrl: getImageUrl('post_1'),
+        imageHint: getImageHint('post_1'),
+        caption: 'Excited to share that we just launched the new version of Tech Solutions! So proud of the team.',
+        likes: 128,
+        comments: [
+            { author: 'Carlos Gomez', comment: 'Looks amazing, Jane!' },
+            { author: 'Alex Doe', comment: 'Congrats on the launch!' }
+        ],
+        timestamp: '2024-07-21T10:00:00Z'
+    },
+    {
+        id: 'post2',
+        author: connections[1],
+        imageUrl: getImageUrl('post_2'),
+        imageHint: getImageHint('post_2'),
+        caption: 'Finding some inspiration for my next project. The architecture here is stunning.',
+        likes: 74,
+        comments: [
+            { author: 'Jane Smith', comment: 'Wow, where is this?' }
+        ],
+        timestamp: '2024-07-20T15:30:00Z'
+    },
+    {
+        id: 'post3',
+        author: connections[4],
+        imageUrl: getImageUrl('post_3'),
+        imageHint: getImageHint('post_3'),
+        caption: 'Great day at the Green Tech summit! So many inspiring conversations about sustainability and innovation.',
+        likes: 231,
+        comments: [
+            { author: 'Alex Doe', comment: 'It was great connecting with you!' },
+            { author: 'Aisha Khan', comment: 'Love the work you\'re doing.' }
+        ],
+        timestamp: '2024-07-19T18:45:00Z'
+    }
 ];

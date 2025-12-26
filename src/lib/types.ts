@@ -1,3 +1,5 @@
+import type { Connection as PostAuthor } from './types';
+
 export interface SocialLink {
   platform: 'linkedin' | 'twitter' | 'github' | 'website';
   url: string;
@@ -39,4 +41,18 @@ export interface Badge {
   description: string;
   icon: React.ElementType;
   earned: boolean;
+}
+
+export interface Post {
+  id: string;
+  author: PostAuthor;
+  imageUrl: string;
+  imageHint: string;
+  caption: string;
+  likes: number;
+  comments: {
+    author: string;
+    comment: string;
+  }[];
+  timestamp: string;
 }

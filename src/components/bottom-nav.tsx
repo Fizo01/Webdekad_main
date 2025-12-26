@@ -2,14 +2,15 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { User, Users, QrCode, Award } from "lucide-react";
+import { User, Users, QrCode, Award, Home } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const navItems = [
-  { href: "/profile", icon: User, label: "Profile" },
+  { href: "/feed", icon: Home, label: "Feed" },
   { href: "/connections", icon: Users, label: "Connections" },
   { href: "/share", icon: QrCode, label: "Share" },
   { href: "/progress", icon: Award, label: "Progress" },
+  { href: "/profile", icon: User, label: "Profile" },
 ];
 
 export default function BottomNav() {
@@ -19,7 +20,7 @@ export default function BottomNav() {
     <nav className="fixed bottom-0 z-10 w-full max-w-lg border-t bg-card">
       <div className="flex h-16 items-center justify-around">
         {navItems.map((item) => {
-          const isActive = pathname.startsWith(item.href);
+          const isActive = pathname === item.href || (item.href !== '/feed' && pathname.startsWith(item.href));
           return (
             <Link
               key={item.href}
