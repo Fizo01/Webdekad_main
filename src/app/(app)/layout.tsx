@@ -7,7 +7,7 @@ export default function AppLayout({
 }) {
   return (
     <div className="flex h-svh w-full flex-col items-center">
-      <main className="w-full max-w-lg flex-1 overflow-y-auto bg-background pb-20">
+      <main className="w-full max-w-lg flex-1 overflow-y-auto bg-background pb-24">
         {children}
       </main>
       <BottomNav />

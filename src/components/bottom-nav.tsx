@@ -17,8 +17,8 @@ export default function BottomNav() {
   const pathname = usePathname();
 
   return (
-    <nav className="fixed bottom-0 z-10 w-full max-w-lg border-t bg-card">
-      <div className="flex h-16 items-center justify-around">
+    <nav className="fixed bottom-4 z-10 w-[calc(100%-2rem)] max-w-[calc(100%-2rem)] left-1/2 -translate-x-1/2 sm:max-w-md">
+      <div className="flex h-16 items-center justify-around rounded-full border bg-card/70 backdrop-blur-sm shadow-lg">
         {navItems.map((item) => {
           const isActive = pathname === item.href || (item.href !== '/feed' && pathname.startsWith(item.href));
           return (
