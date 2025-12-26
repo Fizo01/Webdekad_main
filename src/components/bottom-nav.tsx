@@ -2,13 +2,13 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { User, Users, QrCode, Award, Home } from "lucide-react";
+import { User, Users, CreditCard, Award, Home } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const navItems = [
   { href: "/feed", icon: Home, label: "Feed" },
   { href: "/connections", icon: Users, label: "Connections" },
-  { href: "/share", icon: QrCode, label: "Share" },
+  { href: "/share", icon: CreditCard, label: "Kad" },
   { href: "/progress", icon: Award, label: "Progress" },
   { href: "/profile", icon: User, label: "Profile" },
 ];
