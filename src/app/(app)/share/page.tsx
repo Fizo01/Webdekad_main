@@ -1,13 +1,14 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import { userProfile } from "@/lib/data";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { QrCode, Nfc, Bluetooth } from "lucide-react";
+import { QrCode, Nfc, Bluetooth, Send } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
-import { motion, useMotionValue, useTransform } from "framer-motion";
+import { motion, useMotionValue, useTransform, AnimatePresence } from "framer-motion";
 
 function SocialIcon({ platform, url }: { platform: string, url: string }) {
   const icons: { [key: string]: React.ReactNode } = {
@@ -26,6 +27,7 @@ function SocialIcon({ platform, url }: { platform: string, url: string }) {
 export default function SharePage() {
   const { toast } = useToast();
   const qrCodeImage = PlaceHolderImages.find(img => img.id === 'qr_code');
+  const [isFlipped, setIsFlipped] = useState(false);
 
   const x = useMotionValue(0);
   const y = useMotionValue(0);
@@ -33,7 +35,15 @@ export default function SharePage() {
   const rotateX = useTransform(y, [-200, 200], [30, -30]);
   const rotateY = useTransform(x, [-200, 200], [-30, 30]);
 
-  const handleShare = (method: 'NFC' | 'Bluetooth') => {
+  const handleShare = (method: 'NFC' | 'Bluetooth' | 'Send') => {
+    if (method === 'Send') {
+        toast({
+            title: "Card Sent!",
+            description: "Your digital business card has been shared.",
+        });
+        return;
+    }
+
     toast({
       title: `Sharing via ${method}...`,
       description: `Hold your device near the other person's.`,
@@ -51,54 +61,78 @@ export default function SharePage() {
     <div className="h-full flex flex-col p-4 md:p-6 overflow-hidden">
       <header className="text-center mb-6">
         <h1 className="text-2xl font-bold">Exchange Card</h1>
-        <p className="text-muted-foreground">Tap or drag the card to interact.</p>
+        <p className="text-muted-foreground">Tap or drag the card to interact. Click to flip.</p>
       </header>
       
       <div className="flex-1 flex items-center justify-center" style={{ perspective: 2000 }}>
         <motion.div
-          style={{ x, y, rotateX, rotateY, z: 100 }}
+          style={{ x, y, rotateX, rotateY, z: 100, transformStyle: "preserve-3d" }}
           drag
           dragElastic={0.18}
           dragConstraints={{ top: 0, left: 0, right: 0, bottom: 0 }}
           whileTap={{ cursor: "grabbing" }}
-          className="w-[300px] h-[500px] rounded-2xl bg-card shadow-2xl flex flex-col items-center p-8 cursor-grab relative"
+          className="w-[300px] h-[500px] cursor-grab relative"
+          onClick={() => setIsFlipped(!isFlipped)}
         >
+          {/* Card Front */}
           <motion.div
-            style={{ rotateX, rotateY, z: 150 }}
-            className="flex flex-col items-center text-center w-full"
+            className="absolute w-full h-full rounded-2xl bg-card shadow-2xl flex flex-col items-center p-8"
+            style={{ backfaceVisibility: "hidden" }}
+            animate={{ rotateY: isFlipped ? 180 : 0 }}
+            transition={{ duration: 0.6 }}
           >
-            <Avatar className="h-24 w-24 mb-4 border-2 border-primary">
-              <AvatarImage src={userProfile.avatarUrl} alt={userProfile.name} data-ai-hint={userProfile.avatarHint}/>
-              <AvatarFallback>{userProfile.name.charAt(0)}</AvatarFallback>
-            </Avatar>
-            <h2 className="text-2xl font-bold">{userProfile.name}</h2>
-            <p className="text-md text-muted-foreground">{userProfile.professional.title}</p>
-            <p className="text-sm text-muted-foreground">{userProfile.professional.company}</p>
+            <div className="flex flex-col items-center text-center w-full">
+              <Avatar className="h-24 w-24 mb-4 border-2 border-primary">
+                <AvatarImage src={userProfile.avatarUrl} alt={userProfile.name} data-ai-hint={userProfile.avatarHint}/>
+                <AvatarFallback>{userProfile.name.charAt(0)}</AvatarFallback>
+              </Avatar>
+              <h2 className="text-2xl font-bold">{userProfile.name}</h2>
+              <p className="text-md text-muted-foreground">{userProfile.professional.title}</p>
+              <p className="text-sm text-muted-foreground">{userProfile.professional.company}</p>
 
-            <div className="flex gap-4 my-6">
-              {userProfile.professional.socialLinks.map(link => (
-                  <SocialIcon key={link.platform} platform={link.platform} url={link.url} />
-              ))}
+              <div className="flex gap-4 my-6">
+                {userProfile.professional.socialLinks.map(link => (
+                    <SocialIcon key={link.platform} platform={link.platform} url={link.url} />
+                ))}
+              </div>
+
+              <div className="flex flex-col items-center">
+                 <p className="text-xs text-muted-foreground">Click to flip for QR Code</p>
+              </div>
             </div>
+          </motion.div>
 
-            {qrCodeImage && (
-              <div className="rounded-lg overflow-hidden border p-1 bg-white">
-                <Image
-                  src={qrCodeImage.imageUrl}
-                  alt="QR Code"
-                  width={120}
-                  height={120}
-                  data-ai-hint={qrCodeImage.imageHint}
-                />
+          {/* Card Back */}
+          <motion.div
+            className="absolute w-full h-full rounded-2xl bg-card shadow-2xl flex flex-col items-center justify-center p-8"
+            style={{ backfaceVisibility: "hidden", rotateY: 180 }}
+            animate={{ rotateY: isFlipped ? 0 : -180 }}
+            transition={{ duration: 0.6 }}
+          >
+             {qrCodeImage && (
+              <div className="flex flex-col items-center justify-center gap-4">
+                <div className="rounded-lg overflow-hidden border-4 p-2 bg-white border-primary">
+                  <Image
+                    src={qrCodeImage.imageUrl}
+                    alt="QR Code"
+                    width={180}
+                    height={180}
+                    data-ai-hint={qrCodeImage.imageHint}
+                  />
+                </div>
+                 <p className="text-sm font-semibold mt-2">Scan to connect</p>
+                 <p className="text-xs text-muted-foreground text-center">Compatible with any smartphone camera.</p>
               </div>
             )}
-             <p className="text-xs text-muted-foreground mt-2">Scan to connect</p>
           </motion.div>
         </motion.div>
       </div>
 
       <div className="space-y-4 mt-8">
-         <h3 className="text-center font-medium text-muted-foreground">Or share instantly...</h3>
+         <Button size="lg" className="w-full" onClick={() => handleShare('Send')}>
+            <Send className="mr-2 h-5 w-5" />
+            Send Card
+         </Button>
          <div className="grid grid-cols-2 gap-4">
             <Button size="lg" variant="outline" onClick={() => handleShare('NFC')}>
                 <Nfc className="mr-2 h-5 w-5" />
@@ -113,5 +147,3 @@ export default function SharePage() {
     </div>
   );
 }
-
-    
