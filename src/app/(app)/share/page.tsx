@@ -57,6 +57,13 @@ export default function SharePage() {
     }, 2000);
   };
 
+  const handleDragEnd = (event: MouseEvent | TouchEvent | PointerEvent, info: { offset: { x: number; y: number } }) => {
+    const swipeThreshold = 50;
+    if (Math.abs(info.offset.x) > swipeThreshold && Math.abs(info.offset.y) < swipeThreshold) {
+      setIsFlipped(!isFlipped);
+    }
+  };
+
   const pageVariants = {
     initial: { opacity: 0, y: '100vh' },
     in: { opacity: 1, y: 0 },
@@ -80,7 +87,7 @@ export default function SharePage() {
         className="h-full flex flex-col p-4 md:p-6 overflow-hidden">
       <header className="text-center mb-6">
         <h1 className="text-2xl font-bold">Exchange Card</h1>
-        <p className="text-muted-foreground">Tap or drag the card to interact. Click to flip.</p>
+        <p className="text-muted-foreground">Swipe left or right to flip the card.</p>
       </header>
       
       <div className="flex-1 flex items-center justify-center" style={{ perspective: 2000 }}>
@@ -91,7 +98,7 @@ export default function SharePage() {
           dragConstraints={{ top: 0, left: 0, right: 0, bottom: 0 }}
           whileTap={{ cursor: "grabbing" }}
           className="w-[300px] h-[500px] cursor-grab relative"
-          onClick={() => setIsFlipped(!isFlipped)}
+          onDragEnd={handleDragEnd}
         >
           {/* Card Front */}
           <motion.div
@@ -116,7 +123,7 @@ export default function SharePage() {
               </div>
 
               <div className="flex flex-col items-center">
-                 <p className="text-xs text-muted-foreground">Click to flip for QR Code</p>
+                 <p className="text-xs text-muted-foreground">Swipe to flip for QR Code</p>
               </div>
             </div>
           </motion.div>
